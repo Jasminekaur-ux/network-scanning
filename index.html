@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Scanning Simulator</title>
+    <!-- Linking Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Linking our custom CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Network Scanning Simulator <span>(Educational)</span></h1>
+            <p class="subtitle">A visual, offline simulation to learn how network discovery works. No real packets are sent.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Info Section: Explaining concepts -->
+        <section class="info-grid">
+            <div class="card info-card">
+                <h3>🔍 What is a Host?</h3>
+                <p>A host is any device connected to a network (like a computer, server, or printer) that has an IP address.</p>
+            </div>
+            <div class="card info-card">
+                <h3>🚪 What is a Port?</h3>
+                <p>Ports are virtual communication endpoints. Think of them as "doors" on a host for different services (e.g., Port 80 for Web).</p>
+            </div>
+            <div class="card info-card">
+                <h3>📡 What is Port Scanning?</h3>
+                <p>The process of checking which ports are "open" (listening) on a host to identify running services.</p>
+            </div>
+        </section>
+
+        <!-- Simulation Controls -->
+        <section class="card controls-card">
+            <h2>Start Simulation</h2>
+            <div class="input-group">
+                <label for="targetInput">Target Network (Simulated)</label>
+                <div class="input-wrapper">
+                    <input type="text" id="targetInput" placeholder="e.g., 192.168.1.0/24" value="192.168.1.0/24">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="scanType">Scan Intensity</label>
+                <select id="scanType">
+                    <option value="quick">Quick Scan (Fast)</option>
+                    <option value="full">Full Scan (Thorough)</option>
+                </select>
+            </div>
+
+            <button id="scanButton" class="btn-primary">Start Scan</button>
+        </section>
+
+        <!-- Log Output -->
+        <section class="card log-card">
+            <div class="card-header">
+                <h3>Simulation Log</h3>
+                <span class="status-indicator" id="scanStatus">Idle</span>
+            </div>
+            <div id="log" class="log-box">
+                <div class="log-entry system">Ready to initialize simulation...</div>
+            </div>
+        </section>
+
+        <!-- Results Table -->
+        <section class="card results-card">
+            <h3>Scan Results</h3>
+            <div class="table-responsive">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                            <th>Open Ports</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Results will be inserted here by JavaScript -->
+                        <tr class="empty-state">
+                            <td colspan="3">No scan results yet. Start a scan to see data.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="disclaimer">⚠️ <strong>DISCLAIMER:</strong> This tool is for <strong>educational purposes only</strong>. It operates entirely within your browser using random data and does NOT perform any actual network traffic or scanning.</p>
+        </div>
+    </footer>
+
+    <!-- Linking our custom JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
